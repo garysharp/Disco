@@ -4,7 +4,7 @@
     Html.BundleDeferred("~/ClientScripts/Modules/jQuery-SignalR");
 }
 <div style="min-height: 300px;">
-    <div id="Logging_Task_Status" class="form" style="width: 520px;" data-bind="visible: Initialized">
+    <div id="Logging_Task_Status" class="form" style="width: 520px; display: none;" data-bind="visible: Initialized" data-sessionid="@Model">
         <h2 data-bind="text: TaskName">&nbsp;</h2>
         <table>
             <tr data-bind="visible: IsRunning">
@@ -34,8 +34,11 @@
                 </td>
             </tr>
             <tr data-bind="visible: TaskExceptionMessage">
-                <td class="exception">Last Error:
+                <td class="exception">
+                    Last Error:
                     <div class="code" data-bind="text: TaskExceptionMessage">
+                    </div>
+                    <div class="code" data-bind="visible: TaskExceptionStack, text: TaskExceptionStack" style="white-space: pre-wrap; font-size: 0.7em;">
                     </div>
                 </td>
             </tr>
@@ -90,9 +93,8 @@
 </script>
 <script type="text/javascript">
     $(function () {
-        var sessionId = '@(Model)';
-
         var view = $('#Logging_Task_Status');
+        var sessionId = view.attr('data-sessionid');
         var vm = null;
 
         var notificationsHub = null;
@@ -127,6 +129,7 @@
             self.IsRunning = ko.observable(null);
 
             self.TaskExceptionMessage = ko.observable(null);
+            self.TaskExceptionStack = ko.observable(null);
 
             self.FinishedTimestamp = ko.observable(null);
             self.NextScheduledTimestamp = ko.observable(null)
@@ -167,6 +170,7 @@
                 self.IsRunning(taskStatus.IsRunning);
 
                 self.TaskExceptionMessage(taskStatus.TaskExceptionMessage);
+                self.TaskExceptionStack(taskStatus.TaskExceptionStack);
 
                 self.FinishedTimestamp(taskStatus.FinishedTimestamp);
                 self.NextScheduledTimestamp(taskStatus.NextScheduledTimestamp);
@@ -201,6 +205,9 @@
                                 break;
                             case 'TaskExceptionMessage':
                                 self.TaskExceptionMessage(value);
+                                break;
+                            case 'TaskExceptionStack':
+                                self.TaskExceptionStack(value);
                                 break;
                             case 'NextScheduledTimestamp':
                                 self.NextScheduledTimestamp(value);

@@ -5,22 +5,21 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reactive.Linq;
+using System.Reactive.Subjects;
 
 namespace Disco.Services.Tasks
 {
-    using System.Reactive.Subjects;
     using ChangedItem = KeyValuePair<string, object>;
 
     [HubName("scheduledTaskNotifications"), DiscoHubAuthorize()]
     public class ScheduledTaskNotificationsHub : Hub
     {
         private const string NotificationsPrefix = "Logging_";
-        private static Subject<Tuple<string, IEnumerable<ChangedItem>>> taskUpdatesStream = new Subject<Tuple<string, IEnumerable<ChangedItem>>>();
-        private static IDisposable taskUpdatesStreamSubscription;
+        private readonly static Subject<Tuple<string, IEnumerable<ChangedItem>>> taskUpdatesStream = new Subject<Tuple<string, IEnumerable<ChangedItem>>>();
 
         static ScheduledTaskNotificationsHub()
         {
-            taskUpdatesStreamSubscription = taskUpdatesStream
+            taskUpdatesStream
                 .DelayBuffer(TimeSpan.FromMilliseconds(200))
                 .Subscribe(BroadcastBufferedEvents);
         }
@@ -68,15 +67,13 @@ namespace Disco.Services.Tasks
             }
         }
 
-        private ScheduledTaskStatusLive GetScheduledTaskLiveStatus(string TaskSessionId)
+        private static ScheduledTaskStatusLive GetScheduledTaskLiveStatus(string TaskSessionId)
         {
             if (string.IsNullOrEmpty(TaskSessionId))
                 throw new ArgumentNullException("TaskSessionId");
 
-            var status = ScheduledTasks.GetTaskStatus(TaskSessionId);
-
-            if (status == null)
-                throw new ArgumentException("Invalid ScheduledTask SessionId", "TaskSessionId");
+            var status = ScheduledTasks.GetTaskStatus(TaskSessionId)
+                ?? throw new ArgumentException("Invalid ScheduledTask SessionId", "TaskSessionId");
 
             // Send Status:
             return ScheduledTaskStatusLive.FromScheduledTaskStatus(status, null);

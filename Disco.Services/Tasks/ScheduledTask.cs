@@ -65,9 +65,8 @@ namespace Disco.Services.Tasks
         {
             // Task Status
             ExecutionContext = context;
-            Status = context.GetDiscoScheduledTaskStatus();
-            if (Status == null)
-                Status = ScheduledTasks.RegisterTask(this);
+            Status = context.GetDiscoScheduledTaskStatus()
+                ?? ScheduledTasks.RegisterTask(this);
 
             try
             {

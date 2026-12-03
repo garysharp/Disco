@@ -62,9 +62,20 @@ WriteLiteral(" id=\"Logging_Task_Status\"");
 
 WriteLiteral(" class=\"form\"");
 
-WriteLiteral(" style=\"width: 520px;\"");
+WriteLiteral(" style=\"width: 520px; display: none;\"");
 
 WriteLiteral(" data-bind=\"visible: Initialized\"");
+
+WriteLiteral(" data-sessionid=\"");
+
+            
+            #line 7 "..\..\Areas\Config\Views\Shared\TaskStatus.cshtml"
+                                                                                                                                Write(Model);
+
+            
+            #line default
+            #line hidden
+WriteLiteral("\"");
 
 WriteLiteral(">\r\n        <h2");
 
@@ -142,11 +153,19 @@ WriteLiteral(">\r\n                <td");
 
 WriteLiteral(" class=\"exception\"");
 
-WriteLiteral(">Last Error:\r\n                    <div");
+WriteLiteral(">\r\n                    Last Error:\r\n                    <div");
 
 WriteLiteral(" class=\"code\"");
 
 WriteLiteral(" data-bind=\"text: TaskExceptionMessage\"");
+
+WriteLiteral(">\r\n                    </div>\r\n                    <div");
+
+WriteLiteral(" class=\"code\"");
+
+WriteLiteral(" data-bind=\"visible: TaskExceptionStack, text: TaskExceptionStack\"");
+
+WriteLiteral(" style=\"white-space: pre-wrap; font-size: 0.7em;\"");
 
 WriteLiteral(">\r\n                    </div>\r\n                </td>\r\n            </tr>\r\n        " +
 "    <tr");
@@ -190,99 +209,94 @@ WriteLiteral(">\r\n    ko.bindingHandlers.progressValue = {\r\n        init: fun
 
 WriteLiteral(" type=\"text/javascript\"");
 
-WriteLiteral(">\r\n    $(function () {\r\n        var sessionId = \'");
-
-            
-            #line 93 "..\..\Areas\Config\Views\Shared\TaskStatus.cshtml"
-                     Write(Model);
-
-            
-            #line default
-            #line hidden
-WriteLiteral("\';\r\n\r\n        var view = $(\'#Logging_Task_Status\');\r\n        var vm = null;\r\n\r\n  " +
-"      var notificationsHub = null;\r\n\r\n        var statusViewModel = function (se" +
-"ssionId) {\r\n            var self = this;\r\n\r\n            self.FullUpdateToken = n" +
-"ull;\r\n            self.Initialized = ko.observable(false);\r\n\r\n            self.T" +
-"imestampParse = function (timestamp) {\r\n                if (timestamp) {\r\n      " +
-"              if (timestamp.indexOf(\"\\/Date(\") == 0)\r\n                        re" +
-"turn new Date(parseInt(timestamp.substr(6)));\r\n                    else\r\n       " +
-"                 return (new Date()).setISO8601(timestamp);\r\n                }\r\n" +
-"                return new Date();\r\n            }\r\n            self.TimestampFor" +
-"mat = function (timestamp) {\r\n                var addZero = function (v) { v = v" +
-" + \'\'; if (v.length == 1) v = \'0\' + v; return v; }\r\n                return times" +
-"tamp.getFullYear() + \'/\' + addZero((1 + timestamp.getMonth())) + \'/\' + addZero(t" +
-"imestamp.getDate()) + \' \' + addZero(timestamp.getHours()) + \':\' + addZero(timest" +
-"amp.getMinutes()) + \':\' + addZero(timestamp.getSeconds());\r\n            }\r\n\r\n   " +
-"         self.SessionId = sessionId;\r\n            self.TaskName = ko.observable(" +
-"null);\r\n\r\n            self.Progress = ko.observable(0);\r\n            self.Curren" +
-"tProcess = ko.observable(null);\r\n            self.CurrentDescription = ko.observ" +
-"able(null);\r\n\r\n            self.IsRunning = ko.observable(null);\r\n\r\n            " +
-"self.TaskExceptionMessage = ko.observable(null);\r\n\r\n            self.FinishedTim" +
-"estamp = ko.observable(null);\r\n            self.NextScheduledTimestamp = ko.obse" +
-"rvable(null)\r\n\r\n            self.NextScheduledTimestampFormatted = ko.computed(f" +
+WriteLiteral(">\r\n    $(function () {\r\n        var view = $(\'#Logging_Task_Status\');\r\n        va" +
+"r sessionId = view.attr(\'data-sessionid\');\r\n        var vm = null;\r\n\r\n        va" +
+"r notificationsHub = null;\r\n\r\n        var statusViewModel = function (sessionId)" +
+" {\r\n            var self = this;\r\n\r\n            self.FullUpdateToken = null;\r\n  " +
+"          self.Initialized = ko.observable(false);\r\n\r\n            self.Timestamp" +
+"Parse = function (timestamp) {\r\n                if (timestamp) {\r\n              " +
+"      if (timestamp.indexOf(\"\\/Date(\") == 0)\r\n                        return new" +
+" Date(parseInt(timestamp.substr(6)));\r\n                    else\r\n               " +
+"         return (new Date()).setISO8601(timestamp);\r\n                }\r\n        " +
+"        return new Date();\r\n            }\r\n            self.TimestampFormat = fu" +
+"nction (timestamp) {\r\n                var addZero = function (v) { v = v + \'\'; i" +
+"f (v.length == 1) v = \'0\' + v; return v; }\r\n                return timestamp.get" +
+"FullYear() + \'/\' + addZero((1 + timestamp.getMonth())) + \'/\' + addZero(timestamp" +
+".getDate()) + \' \' + addZero(timestamp.getHours()) + \':\' + addZero(timestamp.getM" +
+"inutes()) + \':\' + addZero(timestamp.getSeconds());\r\n            }\r\n\r\n           " +
+" self.SessionId = sessionId;\r\n            self.TaskName = ko.observable(null);\r\n" +
+"\r\n            self.Progress = ko.observable(0);\r\n            self.CurrentProcess" +
+" = ko.observable(null);\r\n            self.CurrentDescription = ko.observable(nul" +
+"l);\r\n\r\n            self.IsRunning = ko.observable(null);\r\n\r\n            self.Tas" +
+"kExceptionMessage = ko.observable(null);\r\n            self.TaskExceptionStack = " +
+"ko.observable(null);\r\n\r\n            self.FinishedTimestamp = ko.observable(null)" +
+";\r\n            self.NextScheduledTimestamp = ko.observable(null)\r\n\r\n            " +
+"self.NextScheduledTimestampFormatted = ko.computed(function () {\r\n              " +
+"  return self.TimestampFormat(self.TimestampParse(self.NextScheduledTimestamp())" +
+");\r\n            });\r\n            self.FinishedTimestampFormatted = ko.computed(f" +
 "unction () {\r\n                return self.TimestampFormat(self.TimestampParse(se" +
-"lf.NextScheduledTimestamp()));\r\n            });\r\n            self.FinishedTimest" +
-"ampFormatted = ko.computed(function () {\r\n                return self.TimestampF" +
-"ormat(self.TimestampParse(self.FinishedTimestamp()));\r\n            });\r\n\r\n      " +
-"      self.FinishedUrl = ko.observable(null);\r\n            self.FinishedMessage " +
-"= ko.observable(null);\r\n\r\n            self.Finished = function () {\r\n           " +
-"     if (self.FinishedTimestamp()) {\r\n                    if (self.FinishedUrl()" +
-" && !self.TaskExceptionMessage()) {\r\n\r\n                        if (self.FullUpda" +
-"teToken)\r\n                            window.clearTimeout(self.FullUpdateToken);" +
-"\r\n\r\n                        if (self.FinishedMessage())\r\n                       " +
-"     window.setTimeout(function () { window.location.href = self.FinishedUrl(); " +
-"}, 3000);\r\n                        else\r\n                            window.loca" +
-"tion.href = self.FinishedUrl();\r\n                    }\r\n                }\r\n     " +
-"       }\r\n\r\n            self.Initialize = function (taskStatus) {\r\n             " +
-"   self.TaskName(taskStatus.TaskName);\r\n                self.FinishedUrl(taskSta" +
-"tus.FinishedUrl);\r\n\r\n                self.Progress(taskStatus.Progress);\r\n      " +
-"          self.CurrentProcess(taskStatus.CurrentProcess);\r\n                self." +
-"CurrentDescription(taskStatus.CurrentDescription);\r\n\r\n                self.IsRun" +
-"ning(taskStatus.IsRunning);\r\n\r\n                self.TaskExceptionMessage(taskSta" +
-"tus.TaskExceptionMessage);\r\n\r\n                self.FinishedTimestamp(taskStatus." +
-"FinishedTimestamp);\r\n                self.NextScheduledTimestamp(taskStatus.Next" +
-"ScheduledTimestamp);\r\n\r\n                self.FinishedMessage(taskStatus.Finished" +
-"Message);\r\n\r\n                self.Initialized(true);\r\n\r\n                self.Fin" +
-"ished();\r\n            }\r\n            self.Update = function (taskStatus) {\r\n    " +
-"            if (!self.Initialized())\r\n                    return;\r\n\r\n           " +
-"     if (self.FullUpdateToken)\r\n                    window.clearTimeout(self.Ful" +
-"lUpdateToken);\r\n\r\n                if (taskStatus) {\r\n                    $.each(" +
-"taskStatus, function (key, value) {\r\n                        switch (key) {\r\n   " +
-"                         case \'Progress\':\r\n                                self." +
-"Progress(value);\r\n                                break;\r\n                      " +
-"      case \'CurrentProcess\':\r\n                                self.CurrentProces" +
-"s(value);\r\n                                break;\r\n                            c" +
-"ase \'CurrentDescription\':\r\n                                self.CurrentDescripti" +
-"on(value);\r\n                                break;\r\n                            " +
-"case \'IsRunning\':\r\n                                self.IsRunning(value);\r\n     " +
-"                           break;\r\n                            case \'TaskExcepti" +
-"onMessage\':\r\n                                self.TaskExceptionMessage(value);\r\n" +
-"                                break;\r\n                            case \'NextSc" +
-"heduledTimestamp\':\r\n                                self.NextScheduledTimestamp(" +
-"value);\r\n                                break;\r\n                            cas" +
-"e \'FinishedUrl\':\r\n                                self.FinishedUrl(value);\r\n    " +
-"                            break;\r\n                            case \'FinishedMe" +
-"ssage\':\r\n                                self.FinishedMessage(value);\r\n         " +
-"                       break;\r\n                            case \'FinishedTimesta" +
-"mp\':\r\n                                self.FinishedTimestamp(value);\r\n          " +
-"                      window.setTimeout(self.Finished, 1);\r\n                    " +
-"            break;\r\n                            default:\r\n                      " +
-"          // Ignore\r\n                        }\r\n                    });\r\n       " +
-"         }\r\n\r\n                if (!self.FinishedTimestamp())\r\n                  " +
-"  self.FullUpdateToken = window.setTimeout(self.FullUpdate, 2000);\r\n            " +
-"}\r\n\r\n            self.FullUpdate = function () {\r\n                self.FullUpdat" +
-"eToken = null;\r\n\r\n                if (!self.FinishedTimestamp())\r\n              " +
-"      notificationsHub.server.getStatus()\r\n                        .done(self.In" +
-"itialize);\r\n            }\r\n        }\r\n\r\n        vm = new statusViewModel(session" +
-"Id);\r\n        ko.applyBindings(vm, view[0]);\r\n\r\n        // Start Live Connection" +
-"\r\n        updateWithLive();\r\n\r\n        function updateWithLive() {\r\n            " +
-"notificationsHub = $.connection.scheduledTaskNotifications;\r\n            notific" +
-"ationsHub.client.initializeTaskStatus = vm.Initialize;\r\n            notification" +
-"sHub.client.updateTaskStatus = vm.Update;\r\n\r\n            $.connection.hub.qs = {" +
-" TaskSessionId: sessionId };\r\n            $.connection.hub.error(function (error" +
-") {\r\n                console.log(\'Server connection error: \' + error);\r\n        " +
-"    });\r\n\r\n            $.connection.hub.start();\r\n        }\r\n\r\n    });\r\n</script" +
-">\r\n");
+"lf.FinishedTimestamp()));\r\n            });\r\n\r\n            self.FinishedUrl = ko." +
+"observable(null);\r\n            self.FinishedMessage = ko.observable(null);\r\n\r\n  " +
+"          self.Finished = function () {\r\n                if (self.FinishedTimest" +
+"amp()) {\r\n                    if (self.FinishedUrl() && !self.TaskExceptionMessa" +
+"ge()) {\r\n\r\n                        if (self.FullUpdateToken)\r\n                  " +
+"          window.clearTimeout(self.FullUpdateToken);\r\n\r\n                        " +
+"if (self.FinishedMessage())\r\n                            window.setTimeout(funct" +
+"ion () { window.location.href = self.FinishedUrl(); }, 3000);\r\n                 " +
+"       else\r\n                            window.location.href = self.FinishedUrl" +
+"();\r\n                    }\r\n                }\r\n            }\r\n\r\n            self" +
+".Initialize = function (taskStatus) {\r\n                self.TaskName(taskStatus." +
+"TaskName);\r\n                self.FinishedUrl(taskStatus.FinishedUrl);\r\n\r\n       " +
+"         self.Progress(taskStatus.Progress);\r\n                self.CurrentProces" +
+"s(taskStatus.CurrentProcess);\r\n                self.CurrentDescription(taskStatu" +
+"s.CurrentDescription);\r\n\r\n                self.IsRunning(taskStatus.IsRunning);\r" +
+"\n\r\n                self.TaskExceptionMessage(taskStatus.TaskExceptionMessage);\r\n" +
+"                self.TaskExceptionStack(taskStatus.TaskExceptionStack);\r\n\r\n     " +
+"           self.FinishedTimestamp(taskStatus.FinishedTimestamp);\r\n              " +
+"  self.NextScheduledTimestamp(taskStatus.NextScheduledTimestamp);\r\n\r\n           " +
+"     self.FinishedMessage(taskStatus.FinishedMessage);\r\n\r\n                self.I" +
+"nitialized(true);\r\n\r\n                self.Finished();\r\n            }\r\n          " +
+"  self.Update = function (taskStatus) {\r\n                if (!self.Initialized()" +
+")\r\n                    return;\r\n\r\n                if (self.FullUpdateToken)\r\n   " +
+"                 window.clearTimeout(self.FullUpdateToken);\r\n\r\n                i" +
+"f (taskStatus) {\r\n                    $.each(taskStatus, function (key, value) {" +
+"\r\n                        switch (key) {\r\n                            case \'Prog" +
+"ress\':\r\n                                self.Progress(value);\r\n                 " +
+"               break;\r\n                            case \'CurrentProcess\':\r\n     " +
+"                           self.CurrentProcess(value);\r\n                        " +
+"        break;\r\n                            case \'CurrentDescription\':\r\n        " +
+"                        self.CurrentDescription(value);\r\n                       " +
+"         break;\r\n                            case \'IsRunning\':\r\n                " +
+"                self.IsRunning(value);\r\n                                break;\r\n" +
+"                            case \'TaskExceptionMessage\':\r\n                      " +
+"          self.TaskExceptionMessage(value);\r\n                                bre" +
+"ak;\r\n                            case \'TaskExceptionStack\':\r\n                   " +
+"             self.TaskExceptionStack(value);\r\n                                br" +
+"eak;\r\n                            case \'NextScheduledTimestamp\':\r\n              " +
+"                  self.NextScheduledTimestamp(value);\r\n                         " +
+"       break;\r\n                            case \'FinishedUrl\':\r\n                " +
+"                self.FinishedUrl(value);\r\n                                break;" +
+"\r\n                            case \'FinishedMessage\':\r\n                         " +
+"       self.FinishedMessage(value);\r\n                                break;\r\n   " +
+"                         case \'FinishedTimestamp\':\r\n                            " +
+"    self.FinishedTimestamp(value);\r\n                                window.setTi" +
+"meout(self.Finished, 1);\r\n                                break;\r\n              " +
+"              default:\r\n                                // Ignore\r\n             " +
+"           }\r\n                    });\r\n                }\r\n\r\n                if (" +
+"!self.FinishedTimestamp())\r\n                    self.FullUpdateToken = window.se" +
+"tTimeout(self.FullUpdate, 2000);\r\n            }\r\n\r\n            self.FullUpdate =" +
+" function () {\r\n                self.FullUpdateToken = null;\r\n\r\n                " +
+"if (!self.FinishedTimestamp())\r\n                    notificationsHub.server.getS" +
+"tatus()\r\n                        .done(self.Initialize);\r\n            }\r\n       " +
+" }\r\n\r\n        vm = new statusViewModel(sessionId);\r\n        ko.applyBindings(vm," +
+" view[0]);\r\n\r\n        // Start Live Connection\r\n        updateWithLive();\r\n\r\n   " +
+"     function updateWithLive() {\r\n            notificationsHub = $.connection.sc" +
+"heduledTaskNotifications;\r\n            notificationsHub.client.initializeTaskSta" +
+"tus = vm.Initialize;\r\n            notificationsHub.client.updateTaskStatus = vm." +
+"Update;\r\n\r\n            $.connection.hub.qs = { TaskSessionId: sessionId };\r\n    " +
+"        $.connection.hub.error(function (error) {\r\n                console.log(\'" +
+"Server connection error: \' + error);\r\n            });\r\n\r\n            $.connectio" +
+"n.hub.start();\r\n        }\r\n\r\n    });\r\n</script>\r\n");
 
         }
     }

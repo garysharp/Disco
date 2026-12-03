@@ -12,6 +12,7 @@ namespace Disco.Services.Tasks
         public string CurrentDescription { get; set; }
 
         public string TaskExceptionMessage { get; set; }
+        public string TaskExceptionStack { get; set; }
         public bool CancelSupported { get; set; }
         public bool IsCancelling { get; set; }
 
@@ -29,6 +30,15 @@ namespace Disco.Services.Tasks
 
         public static ScheduledTaskStatusLive FromScheduledTaskStatus(ScheduledTaskStatus Status, string[] ChangedProperties)
         {
+            var taskExceptionMessage = default(string);
+            var taskExceptionStack = default(string);
+
+            if (Status.TaskException != null)
+            {
+                taskExceptionMessage = $"{Status.TaskException.Message} [{Status.TaskException.GetType().Name}]";
+                taskExceptionStack = Status.TaskException.StackTrace;
+            }
+
             return new ScheduledTaskStatusLive()
             {
                 TaskName = Status.TaskName,
@@ -37,7 +47,8 @@ namespace Disco.Services.Tasks
                 CurrentProcess = Status.CurrentProcess,
                 CurrentDescription = Status.CurrentDescription,
                 CancelSupported = Status.CancelSupported,
-                TaskExceptionMessage = (Status.TaskException == null ? null : Status.TaskException.Message),
+                TaskExceptionMessage = taskExceptionMessage,
+                TaskExceptionStack = taskExceptionStack,
                 IsCancelling = Status.IsCanceling,
                 IsRunning = Status.IsRunning,
                 StartedTimestamp = Status.StartedTimestamp,

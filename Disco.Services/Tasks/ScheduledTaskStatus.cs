@@ -260,7 +260,16 @@ namespace Disco.Services.Tasks
             if (this.taskException != taskException)
             {
                 this.taskException = taskException;
-                UpdateTriggered("TaskExceptionMessage", this.taskException?.Message);
+                if (taskException == null)
+                {
+                    UpdateTriggered("TaskExceptionMessage", null);
+                    UpdateTriggered("TaskExceptionStack", null);
+                }
+                else
+                {
+                    UpdateTriggered("TaskExceptionMessage", $"{taskException.Message} [{taskException.GetType().Name}]");
+                    UpdateTriggered("TaskExceptionStack", taskException.StackTrace);
+                }
             }
         }
         public void SetIsSilent(bool IsSilent)
@@ -332,7 +341,8 @@ namespace Disco.Services.Tasks
             if (taskException != null)
             {
                 taskException = null;
-                changedProperties.Add(new ChangedItem("TaskExceptionMessage", taskException?.Message));
+                changedProperties.Add(new ChangedItem("TaskExceptionMessage", null));
+                changedProperties.Add(new ChangedItem("TaskExceptionStack", null));
             }
             if (cancelSupported != cancelInitiallySupported)
             {
