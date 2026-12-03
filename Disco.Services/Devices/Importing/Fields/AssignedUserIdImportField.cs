@@ -74,13 +74,18 @@ namespace Disco.Services.Devices.Importing.Fields
                     try
                     {
                         // Try Updating from AD
-                        user = UserService.GetUser(parsedValue, database);
+                        if (UserService.TryGetUser(parsedValue, database, false, out var adUser))
+                            user = adUser;
                     }
                     catch (Exception ex)
                     {
                         if (user == null)
                             return Error(ex.Message);
                     }
+
+                    if (user == null)
+                        return Error("User not found");
+
                     parsedValue = user.UserId;
                     friendlyValue = $"{user.DisplayName} [{user.UserId}]";
                 }
