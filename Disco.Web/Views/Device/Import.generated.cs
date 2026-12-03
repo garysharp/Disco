@@ -238,14 +238,31 @@ WriteLiteral(">Show IDs</a>)</span>\r\n");
             
             #line 59 "..\..\Views\Device\Import.cshtml"
                             }
+                            else if (field.Item1 == DeviceImportFieldTypes.DeviceDecommissionedReason.ToString())
+                            {
 
             
             #line default
             #line hidden
-WriteLiteral("\r\n                        </td>\r\n                    </tr>\r\n");
+WriteLiteral("                                <span>(<a");
+
+WriteLiteral(" href=\"#\"");
+
+WriteLiteral(" id=\"Devices_Import_Documentation_DeviceDecommissionedReasons_Button\"");
+
+WriteLiteral(">Show Reasons</a>)</span>\r\n");
 
             
             #line 63 "..\..\Views\Device\Import.cshtml"
+                            }
+
+            
+            #line default
+            #line hidden
+WriteLiteral("                        </td>\r\n                    </tr>\r\n");
+
+            
+            #line 66 "..\..\Views\Device\Import.cshtml"
                 }
 
             
@@ -257,7 +274,7 @@ WriteLiteral(" id=\"Devices_Import_Documentation_DeviceModels_Dialog\"");
 
 WriteLiteral(" class=\"dialog\"");
 
-WriteLiteral(" title=\"Disco ICT Device Model Ids\"");
+WriteLiteral(" title=\"Device Model Ids\"");
 
 WriteLiteral(">\r\n            <table");
 
@@ -276,13 +293,13 @@ WriteLiteral(@">
 ");
 
             
-            #line 79 "..\..\Views\Device\Import.cshtml"
+            #line 82 "..\..\Views\Device\Import.cshtml"
                     
             
             #line default
             #line hidden
             
-            #line 79 "..\..\Views\Device\Import.cshtml"
+            #line 82 "..\..\Views\Device\Import.cshtml"
                      foreach (var dm in Model.DeviceModels)
                     {
 
@@ -292,7 +309,7 @@ WriteLiteral(@">
 WriteLiteral("                        <tr>\r\n                            <td>");
 
             
-            #line 82 "..\..\Views\Device\Import.cshtml"
+            #line 85 "..\..\Views\Device\Import.cshtml"
                            Write(Html.ActionLink(dm.Id.ToString(), MVC.Config.DeviceModel.Index(dm.Id)));
 
             
@@ -301,7 +318,7 @@ WriteLiteral("                        <tr>\r\n                            <td>")
 WriteLiteral("</td>\r\n                            <td>");
 
             
-            #line 83 "..\..\Views\Device\Import.cshtml"
+            #line 86 "..\..\Views\Device\Import.cshtml"
                            Write(dm.ToString());
 
             
@@ -310,7 +327,7 @@ WriteLiteral("</td>\r\n                            <td>");
 WriteLiteral("</td>\r\n                            <td>");
 
             
-            #line 84 "..\..\Views\Device\Import.cshtml"
+            #line 87 "..\..\Views\Device\Import.cshtml"
                            Write(dm.Manufacturer);
 
             
@@ -319,7 +336,7 @@ WriteLiteral("</td>\r\n                            <td>");
 WriteLiteral("</td>\r\n                            <td>");
 
             
-            #line 85 "..\..\Views\Device\Import.cshtml"
+            #line 88 "..\..\Views\Device\Import.cshtml"
                            Write(dm.Model);
 
             
@@ -328,7 +345,7 @@ WriteLiteral("</td>\r\n                            <td>");
 WriteLiteral("</td>\r\n                        </tr>\r\n");
 
             
-            #line 87 "..\..\Views\Device\Import.cshtml"
+            #line 90 "..\..\Views\Device\Import.cshtml"
                     }
 
             
@@ -340,7 +357,7 @@ WriteLiteral(" id=\"Devices_Import_Documentation_DeviceProfiles_Dialog\"");
 
 WriteLiteral(" class=\"dialog\"");
 
-WriteLiteral(" title=\"Disco ICT Device Profile Ids\"");
+WriteLiteral(" title=\"Device Profile Ids\"");
 
 WriteLiteral(">\r\n            <table");
 
@@ -359,13 +376,13 @@ WriteLiteral(@">
 ");
 
             
-            #line 103 "..\..\Views\Device\Import.cshtml"
+            #line 106 "..\..\Views\Device\Import.cshtml"
                     
             
             #line default
             #line hidden
             
-            #line 103 "..\..\Views\Device\Import.cshtml"
+            #line 106 "..\..\Views\Device\Import.cshtml"
                      foreach (var dp in Model.DeviceProfiles)
                     {
 
@@ -375,7 +392,7 @@ WriteLiteral(@">
 WriteLiteral("                        <tr>\r\n                            <td>");
 
             
-            #line 106 "..\..\Views\Device\Import.cshtml"
+            #line 109 "..\..\Views\Device\Import.cshtml"
                            Write(Html.ActionLink(dp.Id.ToString(), MVC.Config.DeviceProfile.Index(dp.Id)));
 
             
@@ -384,7 +401,7 @@ WriteLiteral("                        <tr>\r\n                            <td>")
 WriteLiteral("</td>\r\n                            <td>");
 
             
-            #line 107 "..\..\Views\Device\Import.cshtml"
+            #line 110 "..\..\Views\Device\Import.cshtml"
                            Write(dp.Name);
 
             
@@ -393,7 +410,7 @@ WriteLiteral("</td>\r\n                            <td>");
 WriteLiteral("</td>\r\n                            <td>");
 
             
-            #line 108 "..\..\Views\Device\Import.cshtml"
+            #line 111 "..\..\Views\Device\Import.cshtml"
                            Write(dp.ShortName);
 
             
@@ -402,7 +419,7 @@ WriteLiteral("</td>\r\n                            <td>");
 WriteLiteral("</td>\r\n                            <td>");
 
             
-            #line 109 "..\..\Views\Device\Import.cshtml"
+            #line 112 "..\..\Views\Device\Import.cshtml"
                            Write(dp.Description);
 
             
@@ -411,7 +428,7 @@ WriteLiteral("</td>\r\n                            <td>");
 WriteLiteral("</td>\r\n                        </tr>\r\n");
 
             
-            #line 111 "..\..\Views\Device\Import.cshtml"
+            #line 114 "..\..\Views\Device\Import.cshtml"
                     }
 
             
@@ -423,7 +440,7 @@ WriteLiteral(" id=\"Devices_Import_Documentation_DeviceBatches_Dialog\"");
 
 WriteLiteral(" class=\"dialog\"");
 
-WriteLiteral(" title=\"Disco ICT Device Batch Ids\"");
+WriteLiteral(" title=\"Device Batch Ids\"");
 
 WriteLiteral(">\r\n            <table");
 
@@ -441,13 +458,13 @@ WriteLiteral(@">
 ");
 
             
-            #line 126 "..\..\Views\Device\Import.cshtml"
+            #line 129 "..\..\Views\Device\Import.cshtml"
                     
             
             #line default
             #line hidden
             
-            #line 126 "..\..\Views\Device\Import.cshtml"
+            #line 129 "..\..\Views\Device\Import.cshtml"
                      foreach (var db in Model.DeviceBatches)
                     {
 
@@ -457,7 +474,7 @@ WriteLiteral(@">
 WriteLiteral("                        <tr>\r\n                            <td>");
 
             
-            #line 129 "..\..\Views\Device\Import.cshtml"
+            #line 132 "..\..\Views\Device\Import.cshtml"
                            Write(Html.ActionLink(db.Id.ToString(), MVC.Config.DeviceBatch.Index(db.Id)));
 
             
@@ -466,7 +483,7 @@ WriteLiteral("                        <tr>\r\n                            <td>")
 WriteLiteral("</td>\r\n                            <td>");
 
             
-            #line 130 "..\..\Views\Device\Import.cshtml"
+            #line 133 "..\..\Views\Device\Import.cshtml"
                            Write(db.Name);
 
             
@@ -475,7 +492,7 @@ WriteLiteral("</td>\r\n                            <td>");
 WriteLiteral("</td>\r\n                            <td>");
 
             
-            #line 131 "..\..\Views\Device\Import.cshtml"
+            #line 134 "..\..\Views\Device\Import.cshtml"
                            Write(CommonHelpers.FriendlyDate(db.PurchaseDate));
 
             
@@ -484,34 +501,83 @@ WriteLiteral("</td>\r\n                            <td>");
 WriteLiteral("</td>\r\n                        </tr>\r\n");
 
             
-            #line 133 "..\..\Views\Device\Import.cshtml"
+            #line 136 "..\..\Views\Device\Import.cshtml"
+                    }
+
+            
+            #line default
+            #line hidden
+WriteLiteral("                </tbody>\r\n            </table>\r\n        </div>\r\n\r\n        <div");
+
+WriteLiteral(" id=\"Devices_Import_Documentation_DeviceDecommissionedReasons_Dialog\"");
+
+WriteLiteral(" class=\"dialog\"");
+
+WriteLiteral(" title=\"Device Decommissioned Reasons\"");
+
+WriteLiteral(">\r\n            <table");
+
+WriteLiteral(" class=\"tableData\"");
+
+WriteLiteral(">\r\n                <thead>\r\n                    <tr>\r\n                        <th" +
+">Reason</th>\r\n                    </tr>\r\n                </thead>\r\n             " +
+"   <tbody>\r\n");
+
+            
+            #line 149 "..\..\Views\Device\Import.cshtml"
+                    
+            
+            #line default
+            #line hidden
+            
+            #line 149 "..\..\Views\Device\Import.cshtml"
+                     foreach (var reason in Model.DeviceDecommissionedReasons)
+                    {
+
+            
+            #line default
+            #line hidden
+WriteLiteral("                        <tr>\r\n                            <td>");
+
+            
+            #line 152 "..\..\Views\Device\Import.cshtml"
+                           Write(reason);
+
+            
+            #line default
+            #line hidden
+WriteLiteral("</td>\r\n                        </tr>\r\n");
+
+            
+            #line 154 "..\..\Views\Device\Import.cshtml"
                     }
 
             
             #line default
             #line hidden
 WriteLiteral("                </tbody>\r\n            </table>\r\n        </div>\r\n\r\n        <script" +
-">\r\n            $(function () {\r\n                var dialogOptions = {\r\n         " +
-"           width: 700,\r\n                    height: 600,\r\n                    re" +
-"sizable: false,\r\n                    modal: true,\r\n                    autoOpen:" +
-" false\r\n                },\r\n                    $DeviceModelsDialog = null,\r\n   " +
-"                 $DeviceProfilesDialog = null,\r\n                    $DeviceBatch" +
-"esDialog = null;\r\n\r\n                $(\'#Devices_Import_Documentation_DeviceModel" +
-"s_Button\').click(function (e) {\r\n                    e.preventDefault();\r\n      " +
-"              if (!$DeviceModelsDialog)\r\n                        $DeviceModelsDi" +
-"alog = $(\'#Devices_Import_Documentation_DeviceModels_Dialog\').dialog(dialogOptio" +
-"ns);\r\n                    $DeviceModelsDialog.dialog(\'open\');\r\n                }" +
-");\r\n\r\n                $(\'#Devices_Import_Documentation_DeviceProfiles_Button\').c" +
-"lick(function (e) {\r\n                    e.preventDefault();\r\n                  " +
-"  if (!$DeviceProfilesDialog)\r\n                        $DeviceProfilesDialog = $" +
-"(\'#Devices_Import_Documentation_DeviceProfiles_Dialog\').dialog(dialogOptions);\r\n" +
-"                    $DeviceProfilesDialog.dialog(\'open\');\r\n                });\r\n" +
-"                $(\'#Devices_Import_Documentation_DeviceBatches_Button\').click(fu" +
-"nction (e) {\r\n                    e.preventDefault();\r\n                    if (!" +
-"$DeviceBatchesDialog)\r\n                        $DeviceBatchesDialog = $(\'#Device" +
-"s_Import_Documentation_DeviceBatches_Dialog\').dialog(dialogOptions);\r\n          " +
-"          $DeviceBatchesDialog.dialog(\'open\');\r\n                });\r\n           " +
-" });\r\n        </script>\r\n    </div>\r\n\r\n    <div");
+">\r\n            $(function () {\r\n                const dialogOptions = {\r\n       " +
+"             width: 700,\r\n                    height: 600,\r\n                    " +
+"resizable: false,\r\n                    modal: true,\r\n                    autoOpe" +
+"n: false\r\n                };\r\n                const $DeviceModelsDialog = $(\'#De" +
+"vices_Import_Documentation_DeviceModels_Dialog\').dialog(dialogOptions);\r\n       " +
+"         const $DeviceProfilesDialog = $(\'#Devices_Import_Documentation_DevicePr" +
+"ofiles_Dialog\').dialog(dialogOptions);\r\n                const $DeviceBatchesDial" +
+"og = $(\'#Devices_Import_Documentation_DeviceBatches_Dialog\').dialog(dialogOption" +
+"s);\r\n                const $DeviceDecommissionedReasonsDialog = $(\'#Devices_Impo" +
+"rt_Documentation_DeviceDecommissionedReasons_Dialog\').dialog(dialogOptions);\r\n\r\n" +
+"                $(\'#Devices_Import_Documentation_DeviceModels_Button\').click(fun" +
+"ction (e) {\r\n                    e.preventDefault();\r\n                    $Devic" +
+"eModelsDialog.dialog(\'open\');\r\n                });\r\n\r\n                $(\'#Device" +
+"s_Import_Documentation_DeviceProfiles_Button\').click(function (e) {\r\n           " +
+"         e.preventDefault();\r\n                    $DeviceProfilesDialog.dialog(\'" +
+"open\');\r\n                });\r\n                $(\'#Devices_Import_Documentation_D" +
+"eviceBatches_Button\').click(function (e) {\r\n                    e.preventDefault" +
+"();\r\n                    $DeviceBatchesDialog.dialog(\'open\');\r\n                }" +
+");\r\n                $(\'#Devices_Import_Documentation_DeviceDecommissionedReasons" +
+"_Button\').on(\'click\', function (e) {\r\n                    e.preventDefault();\r\n " +
+"                   $DeviceDecommissionedReasonsDialog.dialog(\'open\');\r\n         " +
+"       });\r\n            });\r\n        </script>\r\n    </div>\r\n\r\n    <div");
 
 WriteLiteral(" id=\"Devices_Import_Custom_Dialog\"");
 
@@ -522,13 +588,13 @@ WriteLiteral(" title=\"Import Devices\"");
 WriteLiteral(">\r\n");
 
             
-            #line 175 "..\..\Views\Device\Import.cshtml"
+            #line 195 "..\..\Views\Device\Import.cshtml"
         
             
             #line default
             #line hidden
             
-            #line 175 "..\..\Views\Device\Import.cshtml"
+            #line 195 "..\..\Views\Device\Import.cshtml"
          using (Html.BeginForm(MVC.API.Device.ImportBegin(), FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             
@@ -536,14 +602,14 @@ WriteLiteral(">\r\n");
             #line default
             #line hidden
             
-            #line 177 "..\..\Views\Device\Import.cshtml"
+            #line 197 "..\..\Views\Device\Import.cshtml"
        Write(Html.AntiForgeryToken());
 
             
             #line default
             #line hidden
             
-            #line 177 "..\..\Views\Device\Import.cshtml"
+            #line 197 "..\..\Views\Device\Import.cshtml"
                                     
 
             
@@ -580,7 +646,7 @@ WriteLiteral(" for=\"CustomHasHeader\"");
 WriteLiteral(">Has Header</label>\r\n            </div>\r\n");
 
             
-            #line 185 "..\..\Views\Device\Import.cshtml"
+            #line 205 "..\..\Views\Device\Import.cshtml"
         }
 
             
@@ -597,13 +663,13 @@ WriteLiteral(" title=\"Import Microsoft Intune Devices\"");
 WriteLiteral(">\r\n");
 
             
-            #line 189 "..\..\Views\Device\Import.cshtml"
+            #line 209 "..\..\Views\Device\Import.cshtml"
         
             
             #line default
             #line hidden
             
-            #line 189 "..\..\Views\Device\Import.cshtml"
+            #line 209 "..\..\Views\Device\Import.cshtml"
          using (Html.BeginForm(MVC.API.Device.ImportIntuneBegin(), FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             
@@ -611,14 +677,14 @@ WriteLiteral(">\r\n");
             #line default
             #line hidden
             
-            #line 191 "..\..\Views\Device\Import.cshtml"
+            #line 211 "..\..\Views\Device\Import.cshtml"
        Write(Html.AntiForgeryToken());
 
             
             #line default
             #line hidden
             
-            #line 191 "..\..\Views\Device\Import.cshtml"
+            #line 211 "..\..\Views\Device\Import.cshtml"
                                     
 
             
@@ -662,13 +728,13 @@ WriteLiteral(" name=\"defaultDeviceProfileId\"");
 WriteLiteral(">\r\n");
 
             
-            #line 205 "..\..\Views\Device\Import.cshtml"
+            #line 225 "..\..\Views\Device\Import.cshtml"
                                 
             
             #line default
             #line hidden
             
-            #line 205 "..\..\Views\Device\Import.cshtml"
+            #line 225 "..\..\Views\Device\Import.cshtml"
                                  foreach (var profile in Model.DeviceProfiles.OrderBy(p => p.Name))
                                 {
 
@@ -677,20 +743,20 @@ WriteLiteral(">\r\n");
             #line hidden
 WriteLiteral("                                    <option");
 
-WriteAttribute("value", Tuple.Create(" value=\"", 9442), Tuple.Create("\"", 9461)
+WriteAttribute("value", Tuple.Create(" value=\"", 10481), Tuple.Create("\"", 10500)
             
-            #line 207 "..\..\Views\Device\Import.cshtml"
-, Tuple.Create(Tuple.Create("", 9450), Tuple.Create<System.Object, System.Int32>(profile.Id
+            #line 227 "..\..\Views\Device\Import.cshtml"
+, Tuple.Create(Tuple.Create("", 10489), Tuple.Create<System.Object, System.Int32>(profile.Id
             
             #line default
             #line hidden
-, 9450), false)
+, 10489), false)
 );
 
 WriteLiteral(" ");
 
             
-            #line 207 "..\..\Views\Device\Import.cshtml"
+            #line 227 "..\..\Views\Device\Import.cshtml"
                                                             Write(Model.LastIntuneDeviceImportConfiguration.DefaultDeviceProfileId == profile.Id ? "selected" : null);
 
             
@@ -699,7 +765,7 @@ WriteLiteral(" ");
 WriteLiteral(">");
 
             
-            #line 207 "..\..\Views\Device\Import.cshtml"
+            #line 227 "..\..\Views\Device\Import.cshtml"
                                                                                                                                                                  Write(profile.Name);
 
             
@@ -708,7 +774,7 @@ WriteLiteral(">");
 WriteLiteral("</option>\r\n");
 
             
-            #line 208 "..\..\Views\Device\Import.cshtml"
+            #line 228 "..\..\Views\Device\Import.cshtml"
                                 }
 
             
@@ -735,7 +801,7 @@ WriteLiteral(" value=\"true\"");
 WriteLiteral(" ");
 
             
-            #line 217 "..\..\Views\Device\Import.cshtml"
+            #line 237 "..\..\Views\Device\Import.cshtml"
                                                                                                                             Write(Model.LastIntuneDeviceImportConfiguration.AssignDeviceToPrimaryUser == true ? "checked" : null);
 
             
@@ -754,7 +820,7 @@ WriteLiteral(">(User details \'Email Address\' and \'Department Email\' will als
 "\n                </tbody>\r\n            </table>\r\n");
 
             
-            #line 224 "..\..\Views\Device\Import.cshtml"
+            #line 244 "..\..\Views\Device\Import.cshtml"
 
 
             
@@ -780,7 +846,7 @@ WriteLiteral(@"></i> Upload a Microsoft Intune export file in either <strong>CSV
 ");
 
             
-            #line 232 "..\..\Views\Device\Import.cshtml"
+            #line 252 "..\..\Views\Device\Import.cshtml"
         }
 
             
@@ -797,13 +863,13 @@ WriteLiteral(" title=\"Import Google Admin Devices\"");
 WriteLiteral(">\r\n");
 
             
-            #line 236 "..\..\Views\Device\Import.cshtml"
+            #line 256 "..\..\Views\Device\Import.cshtml"
         
             
             #line default
             #line hidden
             
-            #line 236 "..\..\Views\Device\Import.cshtml"
+            #line 256 "..\..\Views\Device\Import.cshtml"
          using (Html.BeginForm(MVC.API.Device.ImportGoogleBegin(), FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             
@@ -811,14 +877,14 @@ WriteLiteral(">\r\n");
             #line default
             #line hidden
             
-            #line 238 "..\..\Views\Device\Import.cshtml"
+            #line 258 "..\..\Views\Device\Import.cshtml"
        Write(Html.AntiForgeryToken());
 
             
             #line default
             #line hidden
             
-            #line 238 "..\..\Views\Device\Import.cshtml"
+            #line 258 "..\..\Views\Device\Import.cshtml"
                                     
             var configuration = Model.LastGoogleDeviceImportConfiguration;
 
@@ -869,13 +935,13 @@ WriteLiteral(" name=\"defaultDeviceProfileId\"");
 WriteLiteral(">\r\n");
 
             
-            #line 253 "..\..\Views\Device\Import.cshtml"
+            #line 273 "..\..\Views\Device\Import.cshtml"
                                 
             
             #line default
             #line hidden
             
-            #line 253 "..\..\Views\Device\Import.cshtml"
+            #line 273 "..\..\Views\Device\Import.cshtml"
                                  foreach (var profile in Model.DeviceProfiles.OrderBy(p => p.Name))
                                 {
 
@@ -884,20 +950,20 @@ WriteLiteral(">\r\n");
             #line hidden
 WriteLiteral("                                    <option");
 
-WriteAttribute("value", Tuple.Create(" value=\"", 12183), Tuple.Create("\"", 12202)
+WriteAttribute("value", Tuple.Create(" value=\"", 13222), Tuple.Create("\"", 13241)
             
-            #line 255 "..\..\Views\Device\Import.cshtml"
-, Tuple.Create(Tuple.Create("", 12191), Tuple.Create<System.Object, System.Int32>(profile.Id
+            #line 275 "..\..\Views\Device\Import.cshtml"
+, Tuple.Create(Tuple.Create("", 13230), Tuple.Create<System.Object, System.Int32>(profile.Id
             
             #line default
             #line hidden
-, 12191), false)
+, 13230), false)
 );
 
 WriteLiteral(" ");
 
             
-            #line 255 "..\..\Views\Device\Import.cshtml"
+            #line 275 "..\..\Views\Device\Import.cshtml"
                                                             Write(configuration.DefaultDeviceProfileId == profile.Id ? "selected" : null);
 
             
@@ -906,7 +972,7 @@ WriteLiteral(" ");
 WriteLiteral(">");
 
             
-            #line 255 "..\..\Views\Device\Import.cshtml"
+            #line 275 "..\..\Views\Device\Import.cshtml"
                                                                                                                                      Write(profile.Name);
 
             
@@ -915,7 +981,7 @@ WriteLiteral(">");
 WriteLiteral("</option>\r\n");
 
             
-            #line 256 "..\..\Views\Device\Import.cshtml"
+            #line 276 "..\..\Views\Device\Import.cshtml"
                                 }
 
             
@@ -940,7 +1006,7 @@ WriteLiteral(" value=\"None\"");
 WriteLiteral(" ");
 
             
-            #line 264 "..\..\Views\Device\Import.cshtml"
+            #line 284 "..\..\Views\Device\Import.cshtml"
                                                  Write(configuration.AssignedUserSource == GoogleDeviceImportUserSource.None ? "selected" : null);
 
             
@@ -953,7 +1019,7 @@ WriteLiteral(" value=\"AnnotatedUser\"");
 WriteLiteral(" ");
 
             
-            #line 265 "..\..\Views\Device\Import.cshtml"
+            #line 285 "..\..\Views\Device\Import.cshtml"
                                                           Write(configuration.AssignedUserSource == GoogleDeviceImportUserSource.AnnotatedUser ? "selected" : null);
 
             
@@ -966,7 +1032,7 @@ WriteLiteral(" value=\"MostRecentUser\"");
 WriteLiteral(" ");
 
             
-            #line 266 "..\..\Views\Device\Import.cshtml"
+            #line 286 "..\..\Views\Device\Import.cshtml"
                                                            Write(configuration.AssignedUserSource == GoogleDeviceImportUserSource.MostRecentUser ? "selected" : null);
 
             
@@ -982,7 +1048,7 @@ WriteLiteral(">(User details \'Email Address\' and \'Department Email\' will als
 "\n                </tbody>\r\n            </table>\r\n");
 
             
-            #line 273 "..\..\Views\Device\Import.cshtml"
+            #line 293 "..\..\Views\Device\Import.cshtml"
 
 
             
@@ -1004,7 +1070,7 @@ WriteLiteral("></i> Upload a Google Admin ChromeOS device export in <strong>CSV<
 ".\r\n                </p>\r\n            </div>\r\n");
 
             
-            #line 279 "..\..\Views\Device\Import.cshtml"
+            #line 299 "..\..\Views\Device\Import.cshtml"
         }
 
             
@@ -1084,7 +1150,7 @@ WriteLiteral("></i>Loading device import...</h4>\r\n    </div>\r\n    <script>\r
 "</script>\r\n</div>\r\n");
 
             
-            #line 388 "..\..\Views\Device\Import.cshtml"
+            #line 408 "..\..\Views\Device\Import.cshtml"
  if (Model.CompletedImportSessionContext != null)
 {
 
@@ -1106,7 +1172,7 @@ WriteLiteral(" class=\"fa fa-lg fa-check\"");
 WriteLiteral("></i>Successfully imported/updated ");
 
             
-            #line 391 "..\..\Views\Device\Import.cshtml"
+            #line 411 "..\..\Views\Device\Import.cshtml"
                                                                       Write(Model.CompletedImportSessionContext.AffectedRecords);
 
             
@@ -1115,7 +1181,7 @@ WriteLiteral("></i>Successfully imported/updated ");
 WriteLiteral(" device");
 
             
-            #line 391 "..\..\Views\Device\Import.cshtml"
+            #line 411 "..\..\Views\Device\Import.cshtml"
                                                                                                                                   Write(Model.CompletedImportSessionContext.AffectedRecords != 1 ? "s" : null);
 
             
@@ -1124,7 +1190,7 @@ WriteLiteral(" device");
 WriteLiteral(".</h3>\r\n        <div><code>");
 
             
-            #line 392 "..\..\Views\Device\Import.cshtml"
+            #line 412 "..\..\Views\Device\Import.cshtml"
               Write(Model.CompletedImportSessionContext.Filename);
 
             
@@ -1151,7 +1217,7 @@ WriteLiteral(@"    <script>
 ");
 
             
-            #line 410 "..\..\Views\Device\Import.cshtml"
+            #line 430 "..\..\Views\Device\Import.cshtml"
 }
 
             

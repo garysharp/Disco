@@ -172,34 +172,41 @@ namespace Disco.Services.Devices.Importing
                 var dataReader = GetDataReader();
                 while (dataReader.Read())
                 {
-                    string deviceSerialNumber = DeviceSerialNumberImportField.ParseRawDeviceSerialNumber(dataReader.GetValue(deviceSerialNumberIndex).GetString());
-
-                    status.UpdateStatus(dataReader.Index, RecordCount, $"Parsing: {deviceSerialNumber}");
-
-                    Device existingDevice = null;
-                    if (DeviceSerialNumberImportField.IsDeviceSerialNumberValid(deviceSerialNumber))
-                        existingDevice = state.FindDevice(deviceSerialNumber);
-
-                    var fields = columns.Select(h =>
+                    try
                     {
-                        var f = (DeviceImportFieldBase)h.GetHandlerInstance();
-                        var valueReader = dataReader.GetValue(h.Index);
-                        f.Parse(state, existingDevice, valueReader);
-                        return f;
-                    }).ToList();
+                        string deviceSerialNumber = DeviceSerialNumberImportField.ParseRawDeviceSerialNumber(dataReader.GetValue(deviceSerialNumberIndex).GetString());
 
-                    EntityState recordAction;
-                    if (fields.Any(f => !f.FieldAction.HasValue))
-                        recordAction = EntityState.Detached;
-                    else if (existingDevice == null)
-                        recordAction = EntityState.Added;
-                    else if (fields.Any(f => f.FieldAction == EntityState.Modified))
-                        recordAction = EntityState.Modified;
-                    else
-                        recordAction = EntityState.Unchanged;
+                        status.UpdateStatus(dataReader.Index, RecordCount, $"Parsing: {deviceSerialNumber}");
 
-                    var record = new DeviceImportRecord(dataReader.Index, deviceSerialNumber, fields, recordAction);
-                    records.Add((record, existingDevice));
+                        Device existingDevice = null;
+                        if (DeviceSerialNumberImportField.IsDeviceSerialNumberValid(deviceSerialNumber))
+                            existingDevice = state.FindDevice(deviceSerialNumber);
+
+                        var fields = columns.Select(h =>
+                        {
+                            var f = (DeviceImportFieldBase)h.GetHandlerInstance();
+                            var valueReader = dataReader.GetValue(h.Index);
+                            f.Parse(state, existingDevice, valueReader);
+                            return f;
+                        }).ToList();
+
+                        EntityState recordAction;
+                        if (fields.Any(f => !f.FieldAction.HasValue))
+                            recordAction = EntityState.Detached;
+                        else if (existingDevice == null)
+                            recordAction = EntityState.Added;
+                        else if (fields.Any(f => f.FieldAction == EntityState.Modified))
+                            recordAction = EntityState.Modified;
+                        else
+                            recordAction = EntityState.Unchanged;
+
+                        var record = new DeviceImportRecord(dataReader.Index, deviceSerialNumber, fields, recordAction);
+                        records.Add((record, existingDevice));
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new InvalidOperationException($"Error parsing record at row {dataReader.Index + 1}: {ex.Message}", ex);
+                    }
                 }
 
                 // Evaluate parsed records for any additional validation that requires knowledge of other records

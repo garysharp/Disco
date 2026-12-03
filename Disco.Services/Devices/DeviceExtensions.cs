@@ -9,7 +9,9 @@ using Disco.Services.Logging;
 using Disco.Services.Users;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Reflection;
 
 namespace Disco.Services
 {
@@ -250,6 +252,10 @@ namespace Disco.Services
                     return "Donated";
                 case DecommissionReasons.Returned:
                     return "Returned";
+                case DecommissionReasons.Exited:
+                    return "Exited";
+                case DecommissionReasons.Replaced:
+                    return "Replaced";
                 default:
                     return "Unknown";
             }
@@ -261,6 +267,27 @@ namespace Disco.Services
                 return "Not Decommissioned";
 
             return r.Value.ReasonMessage();
+        }
+
+        public static Dictionary<string, DecommissionReasons> DecommissionReasonsMap()
+        {
+            var map = new Dictionary<string, DecommissionReasons>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var field in typeof(DecommissionReasons).GetFields(BindingFlags.Static | BindingFlags.Public))
+            {
+                var value = (DecommissionReasons)field.GetValue(null);
+
+                var displayAttribute = field.GetCustomAttribute<DisplayAttribute>();
+                if (displayAttribute != null && !string.IsNullOrWhiteSpace(displayAttribute.Name))
+                    map[displayAttribute.Name] = value;
+
+                map[field.Name] = value;
+
+                if (value == DecommissionReasons.EndOfLife)
+                    map["EOL"] = value;
+            }
+
+            return map;
         }
 
         public static string StatusCode(this Device Device)

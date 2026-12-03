@@ -157,6 +157,7 @@ namespace Disco.Web.Controllers
                 DeviceModels = Database.DeviceModels.ToList(),
                 DeviceProfiles = Database.DeviceProfiles.ToList(),
                 DeviceBatches = Database.DeviceBatches.ToList(),
+                DeviceDecommissionedReasons = DeviceExtensions.DecommissionReasonsMap().GroupBy(i => i.Value).Select(g => string.Join(", ", g.Select(i => i.Key))).OrderBy(s => s).ToList(),
                 LastIntuneDeviceImportConfiguration = Database.DiscoConfiguration.Devices.LastIntuneImportConfiguration,
                 LastGoogleDeviceImportConfiguration = Database.DiscoConfiguration.Devices.LastGoogleImportConfiguration,
             };

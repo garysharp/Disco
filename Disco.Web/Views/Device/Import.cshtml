@@ -57,7 +57,10 @@
                             {
                                 <span>(<a href="#" id="Devices_Import_Documentation_DeviceBatches_Button">Show IDs</a>)</span>
                             }
-
+                            else if (field.Item1 == DeviceImportFieldTypes.DeviceDecommissionedReason.ToString())
+                            {
+                                <span>(<a href="#" id="Devices_Import_Documentation_DeviceDecommissionedReasons_Button">Show Reasons</a>)</span>
+                            }
                         </td>
                     </tr>
                 }
@@ -65,7 +68,7 @@
         </table>
 
 
-        <div id="Devices_Import_Documentation_DeviceModels_Dialog" class="dialog" title="Disco ICT Device Model Ids">
+        <div id="Devices_Import_Documentation_DeviceModels_Dialog" class="dialog" title="Device Model Ids">
             <table class="tableData">
                 <thead>
                     <tr>
@@ -89,7 +92,7 @@
             </table>
         </div>
 
-        <div id="Devices_Import_Documentation_DeviceProfiles_Dialog" class="dialog" title="Disco ICT Device Profile Ids">
+        <div id="Devices_Import_Documentation_DeviceProfiles_Dialog" class="dialog" title="Device Profile Ids">
             <table class="tableData">
                 <thead>
                     <tr>
@@ -113,7 +116,7 @@
             </table>
         </div>
 
-        <div id="Devices_Import_Documentation_DeviceBatches_Dialog" class="dialog" title="Disco ICT Device Batch Ids">
+        <div id="Devices_Import_Documentation_DeviceBatches_Dialog" class="dialog" title="Device Batch Ids">
             <table class="tableData">
                 <thead>
                     <tr>
@@ -135,37 +138,54 @@
             </table>
         </div>
 
+        <div id="Devices_Import_Documentation_DeviceDecommissionedReasons_Dialog" class="dialog" title="Device Decommissioned Reasons">
+            <table class="tableData">
+                <thead>
+                    <tr>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var reason in Model.DeviceDecommissionedReasons)
+                    {
+                        <tr>
+                            <td>@reason</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
         <script>
             $(function () {
-                var dialogOptions = {
+                const dialogOptions = {
                     width: 700,
                     height: 600,
                     resizable: false,
                     modal: true,
                     autoOpen: false
-                },
-                    $DeviceModelsDialog = null,
-                    $DeviceProfilesDialog = null,
-                    $DeviceBatchesDialog = null;
+                };
+                const $DeviceModelsDialog = $('#Devices_Import_Documentation_DeviceModels_Dialog').dialog(dialogOptions);
+                const $DeviceProfilesDialog = $('#Devices_Import_Documentation_DeviceProfiles_Dialog').dialog(dialogOptions);
+                const $DeviceBatchesDialog = $('#Devices_Import_Documentation_DeviceBatches_Dialog').dialog(dialogOptions);
+                const $DeviceDecommissionedReasonsDialog = $('#Devices_Import_Documentation_DeviceDecommissionedReasons_Dialog').dialog(dialogOptions);
 
                 $('#Devices_Import_Documentation_DeviceModels_Button').click(function (e) {
                     e.preventDefault();
-                    if (!$DeviceModelsDialog)
-                        $DeviceModelsDialog = $('#Devices_Import_Documentation_DeviceModels_Dialog').dialog(dialogOptions);
                     $DeviceModelsDialog.dialog('open');
                 });
 
                 $('#Devices_Import_Documentation_DeviceProfiles_Button').click(function (e) {
                     e.preventDefault();
-                    if (!$DeviceProfilesDialog)
-                        $DeviceProfilesDialog = $('#Devices_Import_Documentation_DeviceProfiles_Dialog').dialog(dialogOptions);
                     $DeviceProfilesDialog.dialog('open');
                 });
                 $('#Devices_Import_Documentation_DeviceBatches_Button').click(function (e) {
                     e.preventDefault();
-                    if (!$DeviceBatchesDialog)
-                        $DeviceBatchesDialog = $('#Devices_Import_Documentation_DeviceBatches_Dialog').dialog(dialogOptions);
                     $DeviceBatchesDialog.dialog('open');
+                });
+                $('#Devices_Import_Documentation_DeviceDecommissionedReasons_Button').on('click', function (e) {
+                    e.preventDefault();
+                    $DeviceDecommissionedReasonsDialog.dialog('open');
                 });
             });
         </script>

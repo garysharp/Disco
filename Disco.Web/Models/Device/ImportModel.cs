@@ -15,6 +15,7 @@ namespace Disco.Web.Models.Device
         public List<DeviceModel> DeviceModels { get; set; }
         public List<DeviceProfile> DeviceProfiles { get; set; }
         public List<DeviceBatch> DeviceBatches { get; set; }
+        public List<string> DeviceDecommissionedReasons { get; set; }
 
         public IEnumerable<Tuple<string, string, string>> HeaderTypes { get; set; }
 

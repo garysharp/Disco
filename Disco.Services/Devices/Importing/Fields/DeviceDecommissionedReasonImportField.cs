@@ -16,7 +16,6 @@ namespace Disco.Services.Devices.Importing.Fields
         private DecommissionReasons? parsedValue;
         private DecommissionReasons? previousValue;
         private bool setDate;
-        private static Lazy<Dictionary<string, DecommissionReasons>> decommissionReasonsMap = new Lazy<Dictionary<string, DecommissionReasons>>(() => BuildDecommissionReasonsMap());
 
         public override DeviceImportFieldTypes FieldType { get { return DeviceImportFieldTypes.DeviceDecommissionedReason; } }
 
@@ -55,7 +54,7 @@ namespace Disco.Services.Devices.Importing.Fields
             }
             else
             {
-                if (!decommissionReasonsMap.Value.TryGetValue(value.Trim(), out var valueReason))
+                if (!state.DecommissionReasonsMap.TryGetValue(value.Trim(), out var valueReason))
                 {
                     rawValue = value.Trim();
                     return Error("Cannot parse the value as a Decommission Reason");
@@ -173,19 +172,6 @@ namespace Disco.Services.Devices.Importing.Fields
                     );
 
             return possibleColumns.Select(h => (int?)h.Index).FirstOrDefault();
-        }
-
-        public static Dictionary<string, DecommissionReasons> BuildDecommissionReasonsMap()
-        {
-            return Enum.GetValues(typeof(DecommissionReasons)).Cast<DecommissionReasons>().SelectMany(r =>
-            {
-                var rCamelName = r.ToString();
-                var rName = string.Join(string.Empty, rCamelName.SelectMany(c => char.IsUpper(c) ? new char[] { ' ', c } : new char[] { c })).Trim();
-                if (rCamelName == rName)
-                    return new Tuple<DecommissionReasons, string>[] { Tuple.Create(r, rCamelName) };
-                else
-                    return new Tuple<DecommissionReasons, string>[] { Tuple.Create(r, rCamelName), Tuple.Create(r, rName) };
-            }).ToDictionary(k => k.Item2, v => v.Item1, StringComparer.OrdinalIgnoreCase);
         }
     }
 }
